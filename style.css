@@ -1,92 +1,75 @@
-/* ============ DEĞİŞKENLER ============
-   Bu değerleri değiştirerek tüm tasarımı tek yerden kontrol edebilirsin.
-   ÖNEMLİ: --kat-yukseklik değerini değiştirirsen, script.js içindeki
-   KAT_YUKSEKLIGI değişkenini de aynı yapmalısın! İkisi birbirine bağlı. */
+/* ============ DEĞİŞKENLER ============ */
 :root {
-    --kat-yukseklik: 110px;  /* her kat satırının yüksekliği */
-    --shaft-alani: 340px;    /* sağda asansör kuyularına ayrılan toplam genişlik */
+    --kat-yukseklik: 110px;
+    --shaft-alani: 342px;
     --accent: #04d361;
+    --amber: #f59e0b;
 }
 
+/* ============ TEMEL SIFIRLAMA ============ */
 * {
-    box-sizing: border-box; /* padding/border genişliği bozmasın diye */
-}
-
-body {
-    background-color:  #235186;
-    color: #e1e1e6;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    padding: 30px 10px;
-}
-
-/* ============ Ana Menü  ============ */
-*{
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-body{
+body {
     background: #0f172a;
     color: #e2e8f0;
-    height: 100vh;
+    min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px
+    padding: 20px;
 }
 
-.hidden{
-    display:none; /* Simulasyonu görünmez yapmak için */
+.hidden {
+    display: none;
 }
 
-.menu-box{
+/* ============ ANA MENÜ ============ */
+.menu-box {
     background: #1e293b;
-    padding : 50px 60px;
+    padding: 50px 60px;
     border-radius: 20px;
-    max-width:%100 auto;
+    max-width: 800px;
+    width: 90%;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     border: 2px solid #334155;
 }
 
-.menu-box h1{
-    font-size: 90px;
-    margin-bottom:8px;
-    color:#f8fafc;
+.menu-box h1 {
+    font-size: 40px;
+    margin-bottom: 8px;
+    color: #f8fafc;
 }
 
-.subtitle{
+.subtitle {
     color: #94a3b8;
-    margin-bottom: 35px;
-    font-size: 54px;
+    margin-bottom: 24px;
+    font-size: 20px;
 }
 
-.rules-list{
+.rules-list {
     text-align: left;
     list-style: none;
     margin-bottom: 30px;
 }
 
-.rules-list li{
+.rules-list li {
     background: #0f172a;
     padding: 14px 18px;
     margin-bottom: 12px;
-    border-left: 4px solid #f59e0b;
+    border-left: 4px solid var(--amber);
     border-radius: 8px;
-    font-size: 30px;
+    font-size: 25px;
     line-height: 1.4;
 }
 
-
-#start-btn{
-    background: #f59e0b;
+#start-btn {
+    background: var(--amber);
     color: #0f172a;
     border: none;
     padding: 12px 40px;
@@ -98,71 +81,79 @@ body{
     transition: 0.2s;
 }
 
-#start-btn:hover{
+#start-btn:hover {
     background-color: #fbbf24;
-    transform: scale(1.05);
     transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 10px 20px rgba(245,158,11,0.4);
+    box-shadow: 0 10px 20px rgba(245, 158, 11, 0.4);
 }
 
-/* ============ ANA KONTEYNER ============ */
+/* ============ ANA KONTEYNER (Simülasyon Ekranı) ============
+   overflow-x: auto -> içerik sığmazsa panel SIKIŞMAZ, bunun yerine
+   yatay kaydırma çubuğu çıkar. Bu yüzden aşağıdaki 3 sütuna da
+   flex-shrink: 0 verdik: asla küçülmesinler, gerekirse kaydırılsın. */
 .simulasyon-konteyner {
     display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
     gap: 40px;
-    background: #9393d7 ; /*#202024*/ 
+    background: #1e293b;
     padding: 30px;
     border-radius: 14px;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
-    width: 90%;
-    max-width: 1950px; 
-    margin: 0 auto;     
-    justify-content: center;  /* 3 sütun (kontrol + iç paneller + bina) sığsın diye büyüttük */
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+    overflow-x: auto;
 }
 
 /* ============ SOL PANEL ============ */
 .kontrol-paneli {
-    width: 260px;
-    flex-shrink: 0;         /* bina genişlerken panel küçülmesin diye */
+    width: 240px;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 20px;
+    align-items: flex-start;
+    gap: 16px;
 }
 
-h3 { 
-    margin: 0;
-    transform: translateX(-190px)
+.kontrol-paneli h3 {
+    color: #f8fafc;
+    font-size: 30px;
 }
 
 .istatistik-kutusu {
-    background: #29292e;
+    background: #334155;
     padding: 15px;
     border-radius: 8px;
     border-left: 4px solid var(--accent);
-    transform: translateX(-200px)
+    width: 100%;
 }
 
 .aciklama {
-    font-size: 13px;
-    color: #29292e;
+    font-size: 25px;
+    color: #94a3b8;
     line-height: 1.5;
 }
-.small{
-    font-size: 12px;
-    color: #d0d0f6;
+
+.small {
+    font-size: 13px;
+    color: #94a3b8;
 }
 
-/* ============ BİNA ============ */
+/* ============ BİNA ============
+   Artık flex:1 değil, SABİT genişlik. Ekran dar gelirse
+   .simulasyon-konteyner kaydırılır, bina asla sıkışıp
+   içindeki butonları gizlemez. */
 .bina {
     display: flex;
-    flex-direction: column-reverse; /* Kat 0 altta olsun diye */
-    border: 3px solid #4d4d57;
+    flex-direction: column-reverse;
+    border: 3px solid #334155;
     border-radius: 10px;
-    background: #121214;
-    position: relative;      /* asansör katmanının "position:absolute" için referans noktası */
-    flex: 1;                 /* kalan tüm genişliği kaplasın, ortadaki boşluğu doldursun */
-    max-width: 800px;
-    overflow: hidden;        /* köşeler yuvarlak kalsın diye taşmaları gizler */
+    background: #0f172a;
+    position: relative;
+    width: 820px;
+    flex-shrink: 0;
+    overflow: hidden;
 }
 
 /* ============ KAT SATIRI ============ */
@@ -170,39 +161,37 @@ h3 {
     display: flex;
     align-items: center;
     height: var(--kat-yukseklik);
-    border-bottom: 2px solid #29292e;
+    border-bottom: 2px solid #1e293b;
     padding: 0 20px;
-    padding-right: var(--shaft-alani); /* sağda asansörler için yer açıyoruz */
+    padding-right: var(--shaft-alani);
     gap: 24px;
 }
 
-/* Katları teker teker ayırt etmek (ferah/okunur görünüm) için bir satır atlayarak
-   hafif farklı arka plan rengi veriyoruz - "zebra" tasarım deseni */
 .kat-satiri:nth-child(even) {
-    background: #1a1a1e;
+    background: #131c2e;
 }
 
 .kat-bilgisi {
-    width: 90px;
+    width: 112px;
+    flex-shrink: 0;
     text-align: center;
     font-weight: bold;
-    font-size: 22px;         /* eskiden 14px'ti, büyüttük */
-    color: #c7c7cf;
+    font-size: 22px;
+    color: #cbd5e1;
+    white-space: nowrap;
 }
 
 .sensor-bölümü {
-    width: 160px;
+    width: 170px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     gap: 10px;
     justify-content: center;
-    transition: all 0.3s ease;
 }
 
-
-
 .spawn-btn {
-    background: #4d4d57;
+    background: #334155;
     color: white;
     border: none;
     padding: 6px 14px;
@@ -211,81 +200,76 @@ h3 {
     font-weight: bold;
     font-size: 18px;
 }
-.spawn-btn:hover { 
-    background: #636374;
-    transform: translateY(-1px); 
+.spawn-btn:hover {
+    background: #475569;
+    transform: translateY(-1px);
 }
 
 .bekleyen-sayac {
-    background: #29292e;
+    background: #1e293b;
     padding: 6px 12px;
     border-radius: 6px;
     min-width: 26px;
     text-align: center;
-    font-size: 16px;
+    font-size: 17px;
 }
 
 .cagri-butonlari {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;
 }
 
 .btn-cagri {
-    background: #29292e;
-    border: 1px solid #4d4d57;
-    color: #a8a8b3;
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #94a3b8;
     cursor: pointer;
     padding: 8px 12px;
     border-radius: 6px;
-    font-size: 16px;
-    outline:none;
-    user-select: none; /* buton üzerindeki yazıyı seçmeyi engellemek için */
+    font-size: 18px;
+    outline: none;
+    user-select: none;
 }
 
-.btn-cagri:hover { 
-    background: #3a3a42;
+.btn-cagri:hover {
+    background: #263449;
     color: #ffffff;
-    border-color: #636370;
+    border-color: #475569;
     transform: translateY(-1px);
- }
+}
 
 .btn-cagri.aktif {
-    background: #ff9000;
-    color: #121214;
-    border-color: #ff9000;
-    box-shadow: 0 0 8px #ff9000;
+    background: var(--amber);
+    color: #0f172a;
+    border-color: var(--amber);
+    box-shadow: 0 0 8px var(--amber);
 }
 
-/* Gerçek asansörlerdeki gibi yuvarlak kat numarası butonu */
 .kat-numara-btn {
     width: 42px;
     height: 42px;
-    border-radius: 50%;      /* kare bir kutuyu tam daire yapan özellik budur */
-    background: #29292e;
-    border: 2px solid #4d4d57;
-    color: #e1e1e6;
+    border-radius: 50%;
+    background: #1e293b;
+    border: 2px solid #334155;
+    color: #e2e8f0;
     font-weight: bold;
-    font-size: 16px;
+    font-size: 17px;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
 }
-.kat-numara-btn:hover { background: #3a3a42; }
+.kat-numara-btn:hover { background: #263449; }
 .kat-numara-btn.aktif {
     background: var(--accent);
     border-color: var(--accent);
-    color: #121214;
+    color: #0f172a;
+    box-shadow: 0 0 10px var(--accent);
 }
 
-/* ============ ASANSÖR KATMANI ============
-   Eskiden kuyular Kat-0 satırının İÇİNDE, sadece bir kere üretiliyordu ve
-   height:100% aslında sadece o satırın yüksekliği kadardı (60px), kabin
-   dışarı taşarak görünüyordu - biraz "hileliydi".
-   Şimdi kuyuları .bina'nın DOĞRUDAN çocuğu yapıyoruz ve position:absolute
-   ile binanın TAMAMINI kaplamasını sağlıyoruz. Bu hem daha doğru hem de
-   satırlara zebra arkaplanı eklediğimizde kabin görünmez olmuyor. */
+/* ============ ASANSÖR KATMANI ============ */
 .asansor-katmani {
     position: absolute;
     top: 0;
@@ -293,35 +277,35 @@ h3 {
     height: 100%;
     width: var(--shaft-alani);
     display: flex;
-    gap: 12px;
+    gap: 14px;
     padding: 0 14px;
-    z-index: 2; /* satırların üstünde görünsün diye */
+    z-index: 2;
 }
 
 .asansor-kuyusu {
-    width: 138px;
+    width: 150px;
     height: 100%;
-    position: relative;      /* içindeki kabin buna göre "bottom" ile konumlanacak */
-    background: #17171a;
-    border-left: 1px dashed #4d4d57;
+    position: relative;
+    background: #1e293b;
+    border-left: 1px dashed #334155;
     border-radius: 4px;
 }
 
 .asansor-kabini {
-    width: 120px;             /* kuyu genişliğine göre büyütüldü */
+    width: 132px;
     height: calc(var(--kat-yukseklik) - 16px);
-    background: linear-gradient(135deg, #808080, #c850c0);
+    background: linear-gradient(135deg, #334155, #64748b);
     position: absolute;
     left: 9px;
-    bottom: 0px;               /* başlangıç değeri, JS bunu değiştirecek */
+    bottom: 0px;
     border-radius: 8px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    font-size: 15px;
+    font-size: 20px;
     font-weight: bold;
-    transition: bottom 1s linear; /* asansörün yumuşak kayma animasyonu */
+    transition: bottom 1s linear;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
 
@@ -330,50 +314,44 @@ h3 {
 }
 
 .asansor-kabini.kapi-acik {
-    box-shadow: 0 0 0 3px #ff9000, 0 0 18px rgba(255, 144, 0, 0.75);
+    box-shadow: 0 0 0 3px var(--amber), 0 0 18px rgba(245, 158, 11, 0.75);
 }
 
 .asansor-kabini.dolu {
     filter: saturate(0.85);
 }
 
-/* B kabinine farklı bir renk vermek için (eskiden bozuktu, düzelttik) */
 #asansor-B {
-    background: linear-gradient(135deg, #00dbde, #fc00ff);
+    background: linear-gradient(135deg, #b45309, #f59e0b);
 }
 
 .kabin-sensor {
-    font-size: 12px;
-    background: rgba(0, 0, 0, 0.4);
+    font-size: 19px;
+    background: rgba(0, 0, 0, 0.35);
     padding: 3px 7px;
     border-radius: 4px;
     margin-top: 4px;
 }
 
 .kabin-durum {
-    font-size: 10px;
+    font-size: 17px;
     margin-top: 4px;
     color: #ffffff;
     opacity: 0.9;
     text-align: center;
 }
 
-/* ============ KABİN İÇ PANELLERİ ============
-   Gerçek asansördeki gibi: kabine binince karşına çıkan, üzerinde
-   tüm kat numaralarının olduğu tuş takımı.
-   Artık Sistem Paneli'nin hemen yanında dar bir sütun olarak duruyor -
-   böylece hem görmesi hem kontrol etmesi kolay. */
+/* ============ KABİN İÇ PANELLERİ ============ */
 .ic-panel-alani {
     display: flex;
-    flex-direction: column;  /* A üstte, B altta - dar sütun */
+    flex-direction: column;
     gap: 20px;
-    width: 240px;
+    width: 280px;
     flex-shrink: 0;
-    transform: translateY(150px);
 }
 
 .ic-panel {
-    background: #29292e;
+    background: #1e293b;
     border-radius: 12px;
     padding: 16px 18px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
@@ -381,23 +359,19 @@ h3 {
 
 .ic-panel h4 {
     margin: 0 0 12px 0;
-    font-size: 15px;
-    color: #c7c7cf;
+    font-size: 20px;
+    color: #cbd5e1;
 }
 
-/* Kat butonlarını 5'erli sıralar hâlinde ızgara (grid) düzeninde diz */
 .panel-butonlar {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     gap: 8px;
 }
 
-/* Panel butonları, kat satırlarındaki yuvarlak butonla aynı görünsün diye
-   .kat-numara-btn sınıfını script.js'te bunlara da veriyoruz - burada
-   sadece panel içindeyken biraz daha büyük olsunlar diye eziyoruz (override) */
 .panel-butonlar .kat-numara-btn {
     width: 100%;
-    height: 40px;
-    border-radius: 8px; /* panelde tam yuvarlak yerine yumuşak köşeli kare - gerçek asansör tuşu gibi */
-    font-size: 15px;
+    height: 48px;
+    border-radius: 8px;
+    font-size: 20px;
 }
